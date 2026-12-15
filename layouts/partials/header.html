@@ -21,6 +21,11 @@
     </div>
   </nav>
 </header>
+{{- $lights := "auto" -}}
+{{- if isset .Site.Params "lights" -}}{{- $lights = .Site.Params.lights -}}{{- end -}}
+{{- if ne $lights false -}}
+<div class="header-lights" aria-hidden="true" data-lights="{{ if eq $lights true }}on{{ else }}auto{{ end }}"></div>
+{{- end -}}
 {{- $snow := "auto" -}}
 {{- if isset .Site.Params "snow" -}}{{- $snow = .Site.Params.snow -}}{{- end -}}
 {{- if ne $snow false -}}

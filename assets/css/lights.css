@@ -1,0 +1,105 @@
+.header-lights {
+  position: fixed;
+  top: 78px;
+  left: 0;
+  width: 100%;
+  height: 36px;
+  pointer-events: none;
+  z-index: 16;
+  overflow: visible;
+  --light-wire: rgba(22, 35, 59, 0.34);
+  --light-socket: #2d3c30;
+  --light-red: #d94336;
+  --light-green: #2c9658;
+  --light-gold: #e4a124;
+  --light-blue: #3474cc;
+  --light-warm: #f2be54;
+  --light-glow-max: 0.48;
+  --light-glow-min: 0.08;
+}
+
+:root[data-theme="dark"] .header-lights {
+  --light-wire: rgba(170, 181, 198, 0.32);
+  --light-socket: #26352c;
+  --light-red: #ff5b4d;
+  --light-green: #42d47c;
+  --light-gold: #ffc94d;
+  --light-blue: #62a4ff;
+  --light-warm: #ffe39e;
+  --light-glow-max: 0.85;
+  --light-glow-min: 0.14;
+}
+
+.header-lights svg {
+  display: block;
+  width: 100%;
+  height: 36px;
+  overflow: visible;
+}
+
+.header-lights .light-wire {
+  fill: none;
+  stroke: var(--light-wire);
+  stroke-width: 1.4;
+  stroke-linecap: round;
+}
+
+.header-lights .light-socket {
+  fill: var(--light-socket);
+}
+
+.header-lights .light-bulb--red { color: var(--light-red); }
+.header-lights .light-bulb--green { color: var(--light-green); }
+.header-lights .light-bulb--gold { color: var(--light-gold); }
+.header-lights .light-bulb--blue { color: var(--light-blue); }
+.header-lights .light-bulb--warm { color: var(--light-warm); }
+
+.header-lights .light-glass {
+  fill: currentColor;
+  animation: light-twinkle var(--twinkle-dur, 3.6s) ease-in-out var(--twinkle-delay, 0s) infinite;
+}
+
+.header-lights .light-glow {
+  animation: light-glow-twinkle var(--twinkle-dur, 3.6s) ease-in-out var(--twinkle-delay, 0s) infinite;
+}
+
+.header-lights .light-glint {
+  fill: rgba(255, 255, 255, 0.55);
+}
+
+@keyframes light-twinkle {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: var(--twinkle-min, 0.36);
+  }
+}
+
+@keyframes light-glow-twinkle {
+  0%, 100% {
+    opacity: var(--light-glow-max);
+  }
+  50% {
+    opacity: var(--light-glow-min);
+  }
+}
+
+@media (max-width: 850px) {
+  .header-lights {
+    top: 68px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header-lights .light-glass,
+  .header-lights .light-glow {
+    animation: none;
+  }
+  .header-lights .light-glass {
+    opacity: 0.92;
+  }
+  .header-lights .light-glow {
+    opacity: calc(var(--light-glow-max) * 0.75);
+  }
+}

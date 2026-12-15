@@ -56,6 +56,8 @@ math = true
 
 # Seasonal snowfall below the header: "auto" (Dec & Jan), true (always on), or false (off).
 snow = "auto"
+# Seasonal Christmas lights below the header: "auto" (Dec 1 – Jan 7), true (always on), or false (off).
+lights = "auto"
 
 # Menu links
 [[menu.main]]

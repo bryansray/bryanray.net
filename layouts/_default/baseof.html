@@ -34,6 +34,12 @@
   {{ partial "footer" . }}
   {{ $script := resources.Get "js/site.js" | minify | fingerprint }}
   <script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" defer></script>
+  {{- $lights := "auto" -}}
+  {{- if isset .Site.Params "lights" -}}{{- $lights = .Site.Params.lights -}}{{- end -}}
+  {{- if ne $lights false -}}
+  {{ $lightsScript := resources.Get "js/lights.js" | minify | fingerprint }}
+  <script src="{{ $lightsScript.RelPermalink }}" integrity="{{ $lightsScript.Data.Integrity }}" defer></script>
+  {{- end -}}
   {{- $snow := "auto" -}}
   {{- if isset .Site.Params "snow" -}}{{- $snow = .Site.Params.snow -}}{{- end -}}
   {{- if ne $snow false -}}
