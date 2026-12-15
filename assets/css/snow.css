@@ -1,0 +1,9 @@
+.header-snow { position:fixed; top:79px; left:0; width:100%; height:calc(100vh - 79px); pointer-events:none; z-index:15; }
+
+@media (max-width:850px) {
+  .header-snow { top:69px; height:calc(100vh - 69px); }
+}
+
+@media (prefers-reduced-motion:reduce) {
+  .header-snow { display:none; }
+}

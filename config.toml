@@ -54,6 +54,9 @@ rtl = false
 
 math = true
 
+# Seasonal snowfall below the header: "auto" (Dec & Jan), true (always on), or false (off).
+snow = "auto"
+
 # Menu links
 [[menu.main]]
 name = "Notebook"

@@ -21,3 +21,8 @@
     </div>
   </nav>
 </header>
+{{- $snow := "auto" -}}
+{{- if isset .Site.Params "snow" -}}{{- $snow = .Site.Params.snow -}}{{- end -}}
+{{- if ne $snow false -}}
+<canvas class="header-snow" aria-hidden="true" data-snow="{{ if eq $snow true }}on{{ else }}auto{{ end }}"></canvas>
+{{- end -}}

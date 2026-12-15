@@ -34,5 +34,11 @@
   {{ partial "footer" . }}
   {{ $script := resources.Get "js/site.js" | minify | fingerprint }}
   <script src="{{ $script.RelPermalink }}" integrity="{{ $script.Data.Integrity }}" defer></script>
+  {{- $snow := "auto" -}}
+  {{- if isset .Site.Params "snow" -}}{{- $snow = .Site.Params.snow -}}{{- end -}}
+  {{- if ne $snow false -}}
+  {{ $snowScript := resources.Get "js/snow.js" | minify | fingerprint }}
+  <script src="{{ $snowScript.RelPermalink }}" integrity="{{ $snowScript.Data.Integrity }}" defer></script>
+  {{- end -}}
 </body>
 </html>
